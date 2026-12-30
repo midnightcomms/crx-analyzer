@@ -1,6 +1,6 @@
 # CRX Local Analyzer 0.2.1-beta.1
 
-Initial Linux beta, 29 December 2026. Publisher: midnightcomms.
+Initial Linux beta, 30 December 2026. Publisher: midnightcomms.
 
 This beta supports Linux x86-64 on Ubuntu 24.04 LTS and Debian 13 with native
 Google Chrome Stable 158 or later. The tested Chrome versions are 158.0.8127.107
@@ -25,9 +25,15 @@ Snap/Flatpak, Windows and macOS are outside this beta's support scope.
 - Ship Apache-2.0 project sources, all locked Rust dependency sources, ExifTool
   sources, component notices, publisher signatures and SHA-256 checksums.
 
+## Public release packaging
+
+Debian packaging revision 2 uses the clean source tree, removes build-machine
+paths from the executables and includes synthetic fixtures. Public test summaries
+exclude local library details and report identifiers.
+
 ## Updating from development builds
 
-The native version is `0.2.1-beta.1`, Debian version `0.2.1~beta1-1`, and Chrome
+The native version is `0.2.1-beta.1`, Debian version `0.2.1~beta1-2`, and Chrome
 version `0.2.1.1`. Each sorts after development build `0.2.0~dev20261229.28` /
 `0.2.0.28`. The packaged extension ID remains
 `iolpdellfmojghkcgmdfanleeoaohefa`. The beta fixes verification of retained signed

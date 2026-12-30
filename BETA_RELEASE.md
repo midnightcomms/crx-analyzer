@@ -20,7 +20,7 @@ endorsement. No keyserver is needed. From the extracted release directory:
 gpg --show-keys --with-fingerprint ./midnightcomms.gpg
 gpgv --keyring ./midnightcomms.gpg SHA256SUMS.asc SHA256SUMS
 sha256sum --check SHA256SUMS
-gpgv --keyring ./midnightcomms.gpg crx-local-analyzer_0.2.1~beta1-1_amd64.deb.asc crx-local-analyzer_0.2.1~beta1-1_amd64.deb
+gpgv --keyring ./midnightcomms.gpg crx-local-analyzer_0.2.1~beta1-2_amd64.deb.asc crx-local-analyzer_0.2.1~beta1-2_amd64.deb
 gpgv --keyring ./midnightcomms.gpg crx-local-analyzer_0.2.1-beta.1_sources.tar.gz.asc crx-local-analyzer_0.2.1-beta.1_sources.tar.gz
 ```
 
@@ -37,7 +37,7 @@ Chrome and distro prerequisites must already be present for an offline install;
 the release does not bundle Chrome, system packages or historical dependency kits.
 
 ```sh
-sudo dpkg --install ./crx-local-analyzer_0.2.1~beta1-1_amd64.deb
+sudo dpkg --install ./crx-local-analyzer_0.2.1~beta1-2_amd64.deb
 ```
 
 Exit Chrome fully and reopen it. The extension installs through a root-owned local

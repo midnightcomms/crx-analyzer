@@ -1,6 +1,7 @@
 """Package exact local source inputs and locked vendored crates without a network."""
 from pathlib import Path
 import gzip,hashlib,json,os,shutil,subprocess,tarfile,tempfile
+from release_privacy import assert_public_bytes, audit_source_archive
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def build(root,destination,baseline,project_files):
@@ -12,6 +13,7 @@ def build(root,destination,baseline,project_files):
   for p in sorted(files):
    if not p.is_relative_to(root)or p.is_symlink()or not p.is_file():raise ValueError('Unsafe release source input: '+str(p))
    relative=p.relative_to(root);target=stage/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,target)
+   assert_public_bytes(target.read_bytes(),str(relative))
   vendor=stage/'vendor'
   config=subprocess.check_output(['cargo','vendor','--locked','--offline','--versioned-dirs',str(vendor)],cwd=root,text=True)
   config=config.replace(str(vendor),'vendor');(stage/'.cargo').mkdir();(stage/'.cargo/config.toml').write_text(config)
@@ -26,6 +28,7 @@ def build(root,destination,baseline,project_files):
     if p.is_file():
      with p.open('rb')as f:tar.addfile(info,f)
     else:tar.addfile(info)
+  audit_source_archive(output)
   record={'schema_version':1,'file':output.name,'sha256':sha(output),'bytes':output.stat().st_size,'project_license':'Apache-2.0','files':len(inventory),'vendored_packages':len([p for p in vendor.iterdir()if p.is_dir()]),'network_downloads':0}
   (destination/'source.json').write_text(json.dumps(record,indent=2)+'\n')
   return record

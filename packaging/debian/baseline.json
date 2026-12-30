@@ -19,7 +19,7 @@
   "node_binary": "/usr/bin/node",
   "minimum_node_version": "18.19.0",
   "minimum_glibc": "2.39",
-  "source_date_epoch": 1798549200,
+  "source_date_epoch": 1798657062,
   "depends": [
     "libc6 (>= 2.39)",
     "libgcc-s1 (>= 12)",
@@ -45,7 +45,7 @@
   "project_license": "Apache-2.0",
   "publisher": "midnightcomms",
   "publisher_fingerprint": "5A193FFF58345432D92CD9DB86D1B58B31AC5E73",
-  "release_date": "20261229",
+  "release_date": "20261230",
   "packaged_extension_id": "iolpdellfmojghkcgmdfanleeoaohefa",
   "packaged_host_name": "org.crx_local_analyzer.packaged",
   "chrome_policy_update_url": "file:///usr/lib/crx-local-analyzer/chrome-package/updates.xml",
@@ -57,5 +57,5 @@
   "release_channel": "beta",
   "chrome_extension_version": "0.2.1.1",
   "previous_chrome_version": "0.2.0.28",
-  "previous_debian_version": "0.2.0~dev20261229.28"
+  "previous_debian_version": "0.2.1~beta1-1"
 }

@@ -23,6 +23,7 @@ from package_chrome_extension import build as build_chrome_extension
 from vendor_exiftool import stage as stage_exiftool
 from release_sources import build as build_release_sources
 from release_versions import resolve as release_versions
+from release_privacy import build_environment, assert_public_bytes, audit_package
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / 'packaging/debian/baseline.json'
@@ -49,6 +50,9 @@ def source_files():
     files += [p for p in (ROOT/'packaging/debian').rglob('*') if p.is_file() and '__pycache__' not in p.parts]
     files += [p for p in (ROOT/'installer').rglob('*') if p.is_file() and '__pycache__' not in p.parts]
     files += [p for p in (ROOT/'tests/fixtures/chrome_behavior_extension').rglob('*') if p.is_file()]
+    files += [ROOT/'.gitignore', ROOT/'.gitattributes']
+    files += [p for p in (ROOT/'.github').rglob('*') if p.is_file()]
+    files += list((ROOT/'examples').glob('*.rs'))
     return sorted(set(files))
 
 
@@ -104,6 +108,7 @@ def verify_embedded(path):
 def validate_binary(path, baseline):
     if path.is_symlink() or not path.is_file():
         raise ValueError(f'Missing regular release binary: {path.name}')
+    assert_public_bytes(path.read_bytes(), path.name)
     header = subprocess.check_output(['/usr/bin/readelf', '-h', str(path)], text=True)
     if 'Advanced Micro Devices X86-64' not in header or 'ELF64' not in header:
         raise ValueError('Only Linux ELF amd64 binaries may enter this package')
@@ -184,7 +189,8 @@ def main():
     if any(p.exists() or p.is_symlink() for p in [output,Path(str(output)+'.asc'),output.with_suffix('.build.json'),output.with_suffix('.deb.sha256')]):
         raise ValueError('Output exists; choose a new package file')
     if not args.no_build:
-        subprocess.run(['cargo', 'build', '--release', '--locked', '--offline'], cwd=ROOT, check=True)
+        subprocess.run(['cargo', 'build', '--release', '--locked', '--offline'], cwd=ROOT,
+                       env=build_environment(ROOT, baseline['source_date_epoch']), check=True)
     binaries = {name: validate_binary(ROOT/'target/release'/name, baseline) for name in BINS}
     reported_id = subprocess.check_output([str(ROOT/'target/release/crx-local-host'), '--print-dev-id'], text=True).strip()
     if reported_id != baseline['extension_id']:
@@ -317,7 +323,8 @@ def main():
         # Publish only a verified artifact, without overwriting an existing one.
         os.link(str(artifact)+'.asc',str(output)+'.asc')
         os.link(artifact,output)
-    record = {'package': str(output), 'version': version, 'architecture': 'amd64',
+    audit_package(output)
+    record = {'package': output.name, 'version': version, 'architecture': 'amd64',
               'sha256': digest(output), 'bytes': output.stat().st_size,
               'binary_inventory': binaries, 'baseline': baseline,
               'source_inventory_sha256': release['source_inventory_sha256'],

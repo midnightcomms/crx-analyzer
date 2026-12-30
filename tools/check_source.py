@@ -29,6 +29,7 @@ def main():
             *[['node', str(path.relative_to(ROOT))] for path in sorted((ROOT / 'tests').glob('*.test.js'))],
             [sys.executable, 'tests/release_versions_test.py'],
             [sys.executable, 'tests/public_tree_test.py'],
+            [sys.executable, 'tests/release_privacy_test.py'],
         ]
         for command in commands:
             print('+ ' + ' '.join(command), flush=True)

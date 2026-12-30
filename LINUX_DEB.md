@@ -10,7 +10,7 @@ checks block analysis.
 
 ## Choose the current package
 
-The initial beta is **0.2.1-beta.1** (Debian `0.2.1~beta1-1`, Chrome `0.2.1.1`).
+The initial beta is **0.2.1-beta.1** (Debian `0.2.1~beta1-2`, Chrome `0.2.1.1`).
 See [release notes](RELEASE_NOTES.md) and [standalone verification instructions](BETA_RELEASE.md).
 
 [Latest installer and acceptance records](dist/LATEST_INSTALLER.json) identify the
