@@ -8,15 +8,21 @@ and [installation and signature verification guide](BETA_RELEASE.md).
 
 ## Demo
 
-A 49-second walkthrough of local search, saved reports, standard and advanced
-views, score details, URL interactions, check results, backup and storage tools.
-The video is captioned and has no audio.
+A real analysis of **Google Docs Offline 1.113.1**, from Chrome Web Store ID
+lookup and **Generate report** through scan completion and the saved report.
+The 54-second, captioned video runs at normal speed and has no audio. It shows
+standard and advanced views, score details, URL inventory and Chrome isolation
+checks from the completed run.
 
-https://github.com/user-attachments/assets/1b5144f9-ff05-4f27-afb6-a695b0723a09
+https://github.com/user-attachments/assets/a3ff6cbd-5f23-40ec-9376-ebbe16050b00
 
-Recorded on Linux with the real extension and Rust host in a disposable profile.
-The sample report, score and check results are synthetic. Personal reports,
-browser history and local folder paths are excluded.
+Only the Store lookup and archive download contact Google. Source analysis and
+Chrome execution run locally with external connections blocked. The run verified
+the CRX and Store signatures, analyzed 88 files and recorded 21 URLs.
+
+Recorded on Linux in a fresh, signed-out profile with a separate report library.
+The results are from the actual scan. Personal reports, browsing history,
+accounts and local folder paths are excluded.
 
 ## What it does
 
