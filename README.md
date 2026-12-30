@@ -6,6 +6,18 @@ on your own computer. Analysis and saved reports stay local.
 The current Linux beta is **0.2.1-beta.1**. See the [release notes](RELEASE_NOTES.md)
 and [installation and signature verification guide](BETA_RELEASE.md).
 
+## Demo
+
+A 49-second walkthrough of local search, saved reports, standard and advanced
+views, score details, URL interactions, check results, backup and storage tools.
+The video is captioned and has no audio.
+
+https://github.com/user-attachments/assets/1b5144f9-ff05-4f27-afb6-a695b0723a09
+
+Recorded on Linux with the real extension and Rust host in a disposable profile.
+The sample report, score and check results are synthetic. Personal reports,
+browser history and local folder paths are excluded.
+
 ## What it does
 
 - Search the Chrome Web Store by name, ID or link, or search your local library.
