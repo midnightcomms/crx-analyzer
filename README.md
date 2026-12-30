@@ -10,15 +10,19 @@ and [installation and signature verification guide](BETA_RELEASE.md).
 
 A real analysis of **Google Docs Offline 1.113.1**, from Chrome Web Store ID
 lookup and **Generate report** through scan completion and the saved report.
-The 54-second, captioned video runs at normal speed and has no audio. It shows
-standard and advanced views, score details, URL inventory and Chrome isolation
-checks from the completed run.
+The 86-second, captioned video runs at normal speed and has no audio. It shows
+standard and advanced reports, score details, URL inventory, Chrome isolation
+checks and the forensic source viewer. The viewer segment covers highlighted
+JSON and JavaScript, file-type filtering, Pretty/Raw views, and SHA-256, SHA-512
+and CRC32 values calculated from the original file bytes.
 
-https://github.com/user-attachments/assets/a3ff6cbd-5f23-40ec-9376-ebbe16050b00
+https://github.com/user-attachments/assets/0bf3904e-fc42-4fae-aac2-974f20646eff
 
 Only the Store lookup and archive download contact Google. Source analysis and
 Chrome execution run locally with external connections blocked. The run verified
 the CRX and Store signatures, analyzed 88 files and recorded 21 URLs.
+The viewer opens that saved CRX offline. Its displayed file hashes were checked
+independently against the archive bytes; the report and CRX remain unchanged.
 
 Recorded on Linux in a fresh, signed-out profile with a separate report library.
 The results are from the actual scan. Personal reports, browsing history,
