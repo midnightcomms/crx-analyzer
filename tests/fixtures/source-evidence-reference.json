@@ -1,0 +1,95 @@
+{
+  "packed": {
+    "analysis": {
+      "source_evidence_pool": {
+        "110b9db6bdebced67338fd2d20d96f8051d9bfe6c3b1918ccc7b535eab3b11f8": {
+          "scope": "Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. ",
+          "keys": {
+            "2": "two",
+            "10": "ten"
+          },
+          "unicode": {
+            "𐀀": "astral",
+            "￿": "bmp"
+          },
+          "location": {
+            "line": 0,
+            "column": 42
+          }
+        }
+      },
+      "code_observations": [
+        {
+          "validation": {
+            "caller_trust": {
+              "routes": {
+                "input_control": {
+                  "computed_selections": [
+                    {
+                      "model_version": "source-evidence-ref-v1",
+                      "sha256": "110b9db6bdebced67338fd2d20d96f8051d9bfe6c3b1918ccc7b535eab3b11f8"
+                    },
+                    {
+                      "model_version": "source-evidence-ref-v1",
+                      "sha256": "110b9db6bdebced67338fd2d20d96f8051d9bfe6c3b1918ccc7b535eab3b11f8"
+                    }
+                  ],
+                  "truncated": false
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "expanded": {
+    "analysis": {
+      "code_observations": [
+        {
+          "validation": {
+            "caller_trust": {
+              "routes": {
+                "input_control": {
+                  "computed_selections": [
+                    {
+                      "scope": "Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. ",
+                      "keys": {
+                        "2": "two",
+                        "10": "ten"
+                      },
+                      "unicode": {
+                        "𐀀": "astral",
+                        "￿": "bmp"
+                      },
+                      "location": {
+                        "line": 0,
+                        "column": 42
+                      }
+                    },
+                    {
+                      "scope": "Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. ",
+                      "keys": {
+                        "2": "two",
+                        "10": "ten"
+                      },
+                      "unicode": {
+                        "𐀀": "astral",
+                        "￿": "bmp"
+                      },
+                      "location": {
+                        "line": 0,
+                        "column": 42
+                      }
+                    }
+                  ],
+                  "truncated": false
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "packed": {
+    "analysis": {
+      "code_observations": [
+        {
+          "validation": {
+            "caller_trust": {
+              "routes": {
+                "model_version": "source-evidence-ref-v1",
+                "sha256": "12240911d4c398d668f040b31d550975778473f8dee2cc87eca5c84dbeda0eb0"
+              }
+            }
+          }
+        }
+      ],
+      "source_evidence_pool": {
+        "12240911d4c398d668f040b31d550975778473f8dee2cc87eca5c84dbeda0eb0": {
+          "model_version": "source-evidence-gzip-v1",
+          "uncompressed_bytes": 5404,
+          "data": "H4sIAAAAAAAEA+2UQUoEMRBFrxJq3cg4uMox3Io0bfJbgumkSdI9DKGhj+DSnQdxMTfwKDpHsFo9gLhTavfzqSRQ/P8quTBOpTUxlBQ96UomDuzAthkeprgYMumbSg84sqh0uSNNBYEa2m/qEGlpyEfTbbNfL/hpYHW1Z98FkN7xRDZxZEnX6JEQDFQCf5tLmj5/UcOUixoTMtIMhRnpqHoHby+U3JEd/DYHnNMpOBMth6/S++nEGbwbRrbPj+vKh44j2HlalkZCLgX8mxD6echvG2LiBqY1LOm+8xkM5++GtGNnrQv33IqE2eGgXl/U+flpVW/rqra+MLTFlz1IHqQXwgHhgHBAOCAcEA4IB4QDwgHhwP/hAC0f0Q72vBwVAAA="
+        }
+      }
+    }
+  },
+  "expanded": {
+    "analysis": {
+      "code_observations": [
+        {
+          "validation": {
+            "caller_trust": {
+              "routes": {
+                "input_control": {
+                  "computed_selections": [
+                    {
+                      "scope": "Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. ",
+                      "keys": {
+                        "2": "two",
+                        "10": "ten"
+                      },
+                      "unicode": {
+                        "𐀀": "astral",
+                        "￿": "bmp"
+                      },
+                      "location": {
+                        "line": 0,
+                        "column": 42
+                      }
+                    },
+                    {
+                      "scope": "Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. Reference reconstruction must preserve every field. ",
+                      "keys": {
+                        "2": "two",
+                        "10": "ten"
+                      },
+                      "unicode": {
+                        "𐀀": "astral",
+                        "￿": "bmp"
+                      },
+                      "location": {
+                        "line": 0,
+                        "column": 42
+                      }
+                    }
+                  ],
+                  "truncated": false
+                },
+                "unicode_padding": "review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 review λ 😀  𐀀 "
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

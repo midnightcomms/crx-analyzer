@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');const vm=require('node:vm');
+const context={window:{},URL};vm.createContext(context);
+vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../extension/lookup.js'),'utf8'),context);
+const lookup=context.window.extensionLookup;
+const id='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab',own='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaac';
+assert.equal(lookup.query(`  ${id.toUpperCase()} `),id);
+assert.equal(lookup.query(`https://chromewebstore.google.com/detail/name/${id}?hl=en`),id);
+assert.equal(lookup.query(`https://chrome.google.com/webstore/detail/name/${id}`),id);
+assert.equal(lookup.query(`https://example.test/detail/${id}`),`https://example.test/detail/${id}`);
+const installed=[{id,name:'Ünicode VPN',type:'extension',enabled:false,version:'1.2.3',installType:'normal'},
+    {id:own,name:'Ünicode VPN self',type:'extension'}, {id:'a'.repeat(32),name:'Ünicode VPN app',type:'hosted_app'}];
+assert.equal(lookup.installed(installed,'ÜNICODE',own).length,1);
+assert.equal(lookup.installed(installed,id,own)[0].enabled,false);
+assert.equal(lookup.installed(installed,'%',own).length,0);
+assert.equal(lookup.combine(lookup.installed(installed,id,own),[{id,name:'older name'}]).length,1);
+assert.equal(lookup.combine(lookup.installed(installed,id,own),[{id,name:'older name'}])[0].name,'Ünicode VPN');
+assert.equal(lookup.identifier(id).name_is_identifier,true);
+assert.equal(lookup.identifier('unknown extension'),null);
+console.log('Offline lookup helpers passed: IDs, names, Store links, installed metadata and deduplication');

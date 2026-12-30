@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<Policy xmlns="https://www.debian.org/debsig/1.0/">
+  <Origin Name="midnightcomms" id="86D1B58B31AC5E73" Description="Self-signed CRX Local Analyzer publisher key"/>
+  <Selection>
+    <Required Type="origin" File="midnightcomms.gpg" id="86D1B58B31AC5E73"/>
+  </Selection>
+  <Verification MinOptional="0">
+    <Required Type="origin" File="midnightcomms.gpg" id="86D1B58B31AC5E73"/>
+  </Verification>
+</Policy>

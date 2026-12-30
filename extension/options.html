@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" href="icons/crx-analyzer-32.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Options · CRX Local Analyzer</title>
+  <link rel="stylesheet" href="style.css?v=ubuntu-type-1">
+</head>
+<body class="app-page">
+  <header class="page-header">
+    <div class="page-shell header-inner">
+      <div><p class="eyebrow">CRX Local Analyzer</p><h1>Options</h1><p class="header-note">Report display and saved data.</p></div>
+      <nav class="page-nav" aria-label="App pages"><a href="reports.html">Saved reports</a><a href="options.html" aria-current="page">Options</a></nav>
+    </div>
+  </header>
+  <main class="page-shell options-layout">
+    <section id="analysis-progress" class="analysis-progress panel" aria-live="polite" hidden></section>
+    <section class="panel upgrade-notice" id="extension-upgrade" hidden aria-labelledby="finish-update">
+      <h2 id="finish-update">Finish update</h2><p data-upgrade-copy class="feedback" role="status"></p>
+      <button data-upgrade-action type="button">Finish update</button>
+    </section>
+    <section class="panel health-panel" id="system-health" aria-labelledby="health-heading">
+      <div class="section-heading"><div><p class="eyebrow">This device</p><h2 id="health-heading">System health</h2></div><span id="health-state" class="kind-tag">Not checked</span></div>
+      <p id="health-status" class="feedback" role="status">Check the analyzer, saved reports and Chrome sandbox.</p>
+      <div id="health-features" class="health-features"></div>
+      <div class="action-row"><button id="health-quick" type="button">Check setup</button><button id="health-deep" type="button" class="secondary">Run offline diagnostics</button><button id="health-export" type="button" class="secondary" disabled>Save diagnostic JSON</button></div>
+      <p class="muted health-caption">Deep diagnostics use trusted local fixtures. They continue if this tab closes.</p>
+      <details class="health-detail"><summary>Check results</summary><ul id="health-checks" class="health-checks"></ul></details>
+      <details class="health-detail"><summary>Repair native registration</summary><p class="muted">Preview the change before restoring this app's Chrome registration.</p><div class="action-row"><button id="health-repair-preview" type="button" class="secondary">Preview repair</button><button id="health-repair-apply" type="button" hidden>Apply this repair</button></div><pre id="health-repair-plan"></pre></details>
+    </section>
+    <section class="panel" aria-labelledby="display-heading">
+      <div class="section-heading"><div><p class="eyebrow">Display</p><h2 id="display-heading">Report display</h2></div></div>
+      <p class="muted">Display settings do not change saved reports.</p>
+      <div class="field-grid">
+        <label for="report-view">Default popup and report view</label>
+        <select id="report-view"><option value="overview">Standard · summary</option><option value="technical">Advanced · full report</option></select>
+        <label for="date-format">Show timestamps</label>
+        <select id="date-format"><option value="local">In local time</option><option value="utc">In UTC</option></select>
+      </div>
+      <p id="preferences-status" class="feedback" role="status">Loading preferences…</p>
+    </section>
+    <section class="panel" aria-labelledby="catalog-heading">
+      <div class="section-heading"><div><p class="eyebrow">Lookup source</p><h2 id="catalog-heading">Local catalog snapshot</h2></div></div>
+      <p class="muted">Import a JSON snapshot with a declared HTTPS source, capture time, and up to 1,000 ranked extensions. The file stays on this device. Source URLs are recorded without opening them.</p>
+      <p id="catalog-status" class="feedback" role="status">Checking local catalog…</p>
+      <div class="action-row"><input id="catalog-file" type="file" accept=".json,application/json" aria-label="Catalog snapshot JSON"><button id="import-catalog" type="button">Import snapshot</button></div>
+    </section>
+    <section class="panel" id="library-backup" aria-labelledby="backup-heading">
+      <h2 id="backup-heading">Backup and restore</h2><p class="muted">Copy your report library, catalog, batch history and display settings into a local backup. No files leave this device.</p>
+      <label class="archive-choice"><input id="backup-archives" type="checkbox" checked><span>Include saved CRX archives</span></label>
+      <div class="action-row"><button id="backup-create" type="button">Create backup</button><button id="backup-download" class="secondary" type="button" disabled>Save a copy</button><button id="backup-folder" class="secondary" type="button">Open backup folder</button></div>
+      <p id="backup-status" class="feedback" role="status"></p>
+      <div class="setting-block"><label for="restore-file">Choose a backup to restore · up to 4 GiB</label><input id="restore-file" type="file" accept=".crxbackup,.zip,application/zip"><button id="restore-preview" type="button">Check backup</button></div>
+      <div id="restore-plan" hidden><p id="restore-summary"></p><p class="note">Existing reports and CRXs are kept. Conflicting report IDs block restore. Existing catalogs, batches and display settings take precedence. Batches do not start automatically.</p><button id="restore-apply" type="button">Restore missing data</button></div><p id="restore-status" class="feedback" role="status"></p>
+    </section>
+    <section class="panel" id="library-storage" aria-labelledby="storage-heading"><h2 id="storage-heading">Storage management</h2><p class="muted">Preview each cleanup before removing files. Reports are never removed by these controls.</p><button id="storage-refresh" type="button" class="secondary">Refresh storage</button><p id="storage-status" class="feedback" role="status"></p><div id="storage-totals" class="storage-totals"></div>
+      <div class="action-row"><label for="archive-limit">Saved CRX limit in GiB · 0 means unlimited</label><input id="archive-limit" type="number" min="0" max="8192" value="0"><button id="storage-policy" type="button">Save limit</button></div><p class="note">The limit stops new archives being kept. It never deletes existing CRXs.</p><div id="storage-items"></div><section id="storage-plan" hidden><h3>Cleanup preview</h3><p id="storage-plan-summary"></p><ul id="storage-references"></ul><button id="storage-more" class="secondary" type="button" hidden>More linked reports</button><button id="storage-remove" class="danger-outline" type="button">Remove this file</button></section>
+    </section>
+    <section class="panel" aria-labelledby="data-heading">
+      <div class="section-heading"><div><p class="eyebrow">Storage</p><h2 id="data-heading">Saved report data</h2></div></div>
+      <p class="muted">Reports are stored on this device. Import older reports or choose how many to keep.</p>
+      <div class="setting-block"><button id="import" type="button">Import older Chrome-stored reports</button></div>
+      <div class="setting-block action-row"><label for="keep">Keep newest reports</label><input id="keep" type="number" min="0" max="100000" value="1000"><button id="prune" type="button" class="danger-outline">Apply retention limit</button></div>
+      <p id="data-status" class="feedback" role="status"></p>
+    </section>
+  </main>
+  <script src="native.js"></script>
+  <script src="scan-progress.js"></script>
+  <script src="upgrade.js"></script>
+  <script src="upgrade-ui.js"></script>
+  <script src="options.js"></script>
+  <script src="health.js"></script>
+  <script src="library-tools.js"></script>
+</body>
+</html>

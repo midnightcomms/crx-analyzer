@@ -1,0 +1,21 @@
+* text=auto
+*.rs text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.asc text eol=lf
+*.svg text eol=lf
+*.png binary
+*.jpg binary
+*.ttf binary
+*.gpg binary
+*.der binary
+*.tar.gz binary
+# Preserve upstream notices and minified assets exactly as distributed.
+extension/vendor/** -whitespace

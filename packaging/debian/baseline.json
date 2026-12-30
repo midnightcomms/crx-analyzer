@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "package": "crx-local-analyzer",
+  "upstream_version": "0.2.1-beta.1",
+  "architecture": "amd64",
+  "distribution_targets": [
+    "ubuntu:24.04",
+    "debian:trixie"
+  ],
+  "browser_channels": [
+    "google-chrome-stable"
+  ],
+  "browser_binary": "/opt/google/chrome/chrome",
+  "extension_id": "lfjkjihnfdfmkjpedohcfncaplbkckch",
+  "extension_distribution": "linux-local-policy-crx3",
+  "minimum_chrome_version": "158",
+  "native_protocol_version": 2,
+  "assessment_model": "extension-guidance-v3",
+  "node_binary": "/usr/bin/node",
+  "minimum_node_version": "18.19.0",
+  "minimum_glibc": "2.39",
+  "source_date_epoch": 1798549200,
+  "depends": [
+    "libc6 (>= 2.39)",
+    "libgcc-s1 (>= 12)",
+    "python3 (>= 3.11)",
+    "nodejs (>= 18.19)",
+    "bubblewrap (>= 0.9.0)",
+    "systemd (>= 255)",
+    "dbus-user-session",
+    "coreutils (>= 9.4)",
+    "gpgv",
+    "python3-gi",
+    "gir1.2-gtk-4.0 (>= 4.14)",
+    "gir1.2-adw-1 (>= 1.5)",
+    "libfontconfig1",
+    "perl (>= 5.38)"
+  ],
+  "recommends": [
+    "google-chrome-stable (>= 158)",
+    "pkexec"
+  ],
+  "suggests": [],
+  "publisher_signing": "openpgp-origin-self-signed-v1",
+  "project_license": "Apache-2.0",
+  "publisher": "midnightcomms",
+  "publisher_fingerprint": "5A193FFF58345432D92CD9DB86D1B58B31AC5E73",
+  "release_date": "20261229",
+  "packaged_extension_id": "iolpdellfmojghkcgmdfanleeoaohefa",
+  "packaged_host_name": "org.crx_local_analyzer.packaged",
+  "chrome_policy_update_url": "file:///usr/lib/crx-local-analyzer/chrome-package/updates.xml",
+  "image_metadata_tool": {
+    "name": "ExifTool",
+    "version": "13.68",
+    "source_sha256": "5924f8d1c12f1ac2327eaa0fc59516506d3ae14fdaf5e691b025a0946c2453ef"
+  },
+  "release_channel": "beta",
+  "chrome_extension_version": "0.2.1.1",
+  "previous_chrome_version": "0.2.0.28",
+  "previous_debian_version": "0.2.0~dev20261229.28"
+}

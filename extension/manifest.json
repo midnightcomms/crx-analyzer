@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "CRX Local Analyzer (development)",
+  "version": "0.2.1.1",
+  "minimum_chrome_version": "158",
+  "description": "Local CRX static review and isolated offline Chrome analysis.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjAAoZgjXWmN/MpRQAJao/WcpzzORuL7DFpbTF5l1aVyLd72u37GlzXAL++S3v7SCzefFW4Swz74rBQJ7SnEEMKTkwyI9Oo8rNu85pkRnpnVEoUcE3ck0nzwLo8PbVe5Jl1Y8xDeX41dPnPu/skNU0TVmeH5KfOX4S/RlnMJT9elTbPQfoktEu52oUAZd5ua5LSXRSOuEX989CVgtCafnCYMpjMfe3LEWgKQbFuT9Y8dJf3nyNqRAqtN2MB4EtvA+i7ptQZSe68MUTmNMfiPWCW+SyuyHJJ7W5XlyuovupmRuJcZG5GF5ZpT+kZMxTdvycUKeQfGBYey6/7517YlkGQIDAQAB",
+  "permissions": [
+    "management",
+    "nativeMessaging",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/crx-analyzer-16.png",
+      "32": "icons/crx-analyzer-32.png",
+      "48": "icons/crx-analyzer-48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/crx-analyzer-16.png",
+    "32": "icons/crx-analyzer-32.png",
+    "48": "icons/crx-analyzer-48.png",
+    "128": "icons/crx-analyzer-128.png"
+  },
+  "version_name": "0.2.1-beta.1"
+}

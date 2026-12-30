@@ -1,0 +1,13 @@
+"use strict";
+const assert=require('node:assert/strict');
+const {claim,release,rootFilter,childFilter,startupPage}=require('../tools/offline_target_sessions.js');
+const owners=new Map();assert(claim(owners,'worker','root-owner'));assert(!claim(owners,'worker','duplicate-owner'));
+assert.equal(owners.get('worker'),'root-owner');assert.equal(release(owners,'duplicate-owner'),null);assert.equal(owners.get('worker'),'root-owner');
+assert.equal(release(owners,'root-owner'),'worker');assert(claim(owners,'worker','replacement-owner'));
+assert(rootFilter.some(f=>f.type==='service_worker'&&!f.exclude));assert(!childFilter.some(f=>f.type==='service_worker'&&!f.exclude));
+assert(childFilter.some(f=>f.type==='iframe'&&!f.exclude));assert(childFilter.at(-1).exclude);
+assert.equal(startupPage([{targetId:'owned',type:'page',url:'about:blank'}]),'owned');
+assert.equal(startupPage([{targetId:'changed',type:'page',url:'https://example.test/'}]),null);
+assert.equal(startupPage([{targetId:'worker',type:'service_worker',url:'about:blank'}]),null);
+assert.equal(startupPage([{targetId:'one',type:'page',url:'about:blank'},{targetId:'two',type:'page',url:'about:blank'}]),null);
+console.log('Target ownership: duplicate sessions rejected, stale detach ignored and child frames retained.');

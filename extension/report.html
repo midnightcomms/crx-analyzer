@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" href="icons/crx-analyzer-32.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analysis report · CRX Local Analyzer</title>
+  <link rel="stylesheet" href="style.css?v=ubuntu-type-1">
+  <link rel="stylesheet" href="report.css?v=ubuntu-type-1">
+</head>
+<body class="app-page">
+  <header class="page-header">
+    <div class="page-shell header-inner">
+      <div><p class="eyebrow">CRX Local Analyzer</p><h1>Analysis report</h1><p class="header-note">Code, permissions, and runtime activity.</p></div>
+      <nav class="page-nav" aria-label="App pages"><a href="reports.html">Saved reports</a><a href="options.html">Options</a></nav>
+    </div>
+  </header>
+  <main class="page-shell app-layout">
+    <section id="analysis-progress" class="analysis-progress panel" aria-live="polite" hidden></section>
+    <div id="report">Loading…</div>
+  </main>
+  <script src="native.js"></script>
+  <script src="scan-progress.js"></script>
+  <script src="saved-analysis.js"></script>
+  <script src="report.js?v=ubuntu-type-1"></script>
+</body>
+</html>

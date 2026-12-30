@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-label="CRX Local Analyzer: archive layers and inspection lens">
+  <defs>
+    <linearGradient id="background" x1=".1" y1="0" x2=".85" y2="1"><stop stop-color="#355c4c"/><stop offset=".55" stop-color="#203e33"/><stop offset="1" stop-color="#10291f"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9eb"/><stop offset=".5" stop-color="#e9f0df"/><stop offset="1" stop-color="#b8d4bf"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d1e7ce"/><stop offset="1" stop-color="#6f9e83"/></linearGradient>
+    <linearGradient id="copper" x1=".05" y1="0" x2=".85" y2="1"><stop stop-color="#ffe4bd"/><stop offset=".4" stop-color="#efbb8f"/><stop offset="1" stop-color="#b97c59"/></linearGradient>
+    <radialGradient id="glass" cx=".3" cy=".2" r=".9"><stop stop-color="#4a8e79"/><stop offset=".45" stop-color="#204f41"/><stop offset="1" stop-color="#102e25"/></radialGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="190%" height="200%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#081a13" flood-opacity=".38"/></filter>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="58" fill="url(#background)"/>
+  <rect x="8.8" y="8.8" width="238.4" height="238.4" rx="57.2" fill="none" stroke="#d8efdc" stroke-opacity=".14" stroke-width="1.6"/>
+  <g filter="url(#shadow)" stroke-linejoin="round">
+    <path d="m47 140 74 40 72-39v13l-72 39-74-40Z" fill="#5b896f"/>
+    <path d="m47 137 74 40 72-39-13-8-59 32-60-32Z" fill="url(#edge)"/>
+    <path d="m47 111 74 40 72-39v13l-72 40-74-41Z" fill="#7eaa8d"/>
+    <path d="m47 109 74 40 72-39-14-8-58 31-59-32Z" fill="url(#paper)"/>
+    <path d="m47 85 74 40 73-39v14l-73 40-74-41Z" fill="url(#edge)"/>
+    <path d="m47 85 74-40 73 41-73 40Z" fill="url(#paper)"/>
+    <path d="m48 85 73-39 72 40" fill="none" stroke="#fff9ec" stroke-width="2" stroke-opacity=".7"/>
+    <path d="m91 84 30-16 30 17-30 16Z" fill="#284c3c"/>
+    <path d="m91 84 30 17 30-16" fill="none" stroke="#668f73" stroke-width="1.8"/>
+  </g>
+  <g filter="url(#shadow)">
+    <path d="m193 190 21 21" stroke="url(#copper)" stroke-width="19" stroke-linecap="round"/>
+    <path d="m195 189 20 20" stroke="#ffe6bf" stroke-opacity=".36" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="169" cy="163" r="35" fill="url(#copper)"/>
+    <circle cx="169" cy="163" r="25" fill="url(#glass)" stroke="#143c2d" stroke-width="1.5"/>
+    <path d="M150 156a21 21 0 0 1 23-14" fill="none" stroke="#fff6df" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="m159 154 17 18" stroke="#b6e0c4" stroke-opacity=".13" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="169" cy="163" r="6.5" fill="#f8edd7"/>
+    <circle cx="169" cy="163" r="13" fill="none" stroke="#bad9c1" stroke-opacity=".4" stroke-width="1"/>
+  </g>
+</svg>

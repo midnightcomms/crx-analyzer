@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" href="icons/crx-analyzer-32.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src blob:; base-uri 'none'; form-action 'none'">
+  <title>Forensic CRX viewer · CRX Local Analyzer</title>
+  <link rel="stylesheet" href="style.css?v=ubuntu-type-1">
+  <link rel="stylesheet" href="source.css?v=forensic-1">
+</head>
+<body class="app-page source-page">
+  <header class="page-header"><div class="page-shell header-inner">
+    <div><p class="eyebrow">CRX Local Analyzer</p><h1>Forensic CRX viewer</h1><p class="header-note">Browse files, code, and hashes.</p></div>
+    <nav class="page-nav"><a id="back-report" href="reports.html">Analysis report</a><a href="reports.html">Saved reports</a></nav>
+  </div></header>
+  <main class="page-shell source-layout">
+    <section class="source-identity" aria-label="Archive identity">
+      <div class="identity-heading"><span class="identity-kicker">CRX ARCHIVE</span><strong id="archive-verify">Awaiting archive verification</strong></div>
+      <h2 id="archive-name">Saved analysis</h2>
+      <div class="identity-grid"><div><span>Extension ID</span><code id="archive-id">—</code></div><div><span>Files</span><strong id="archive-files">—</strong></div><div><span>Captured</span><strong id="archive-captured">—</strong></div></div>
+      <div class="identity-digest"><span>Archive SHA-256</span><code id="archive-sha256">—</code></div>
+    </section>
+    <p class="scope-note">Files are displayed without running them. Hashes use the original bytes; formatting changes only the display. Downloaded archives are deleted when the viewer closes.</p>
+    <div class="source-tools">
+      <button id="load-source" type="button">Load archive files</button>
+      <span id="source-status" role="status">Ready to load source.</span>
+    </div>
+    <div class="source-grid">
+      <aside class="panel source-sidebar" aria-label="Archive files">
+        <label for="file-search">Find a file</label>
+        <input id="file-search" type="search" placeholder="Path or extension" disabled>
+        <label for="extension-filter">File extension</label>
+        <select id="extension-filter" disabled><option value="">All extensions</option></select>
+        <p id="file-count" class="muted">No archive loaded</p>
+        <div id="file-list" class="source-file-list"></div>
+      </aside>
+      <section class="panel source-main" aria-label="Source code">
+        <div class="source-heading"><div><h2 id="source-title">Select a file</h2><p id="source-meta" class="muted"></p></div><div id="source-view-controls" class="source-view-controls" role="group" aria-label="Source display" hidden><button id="view-pretty" type="button" aria-pressed="true" title="Readable display; line numbers are reformatted">Pretty</button><button id="view-raw" type="button" aria-pressed="false" title="Original text and source line numbers">Raw</button></div></div>
+        <section class="file-evidence" aria-label="Selected file hashes">
+          <div class="file-evidence-heading"><span>FILE HASHES</span><strong id="file-hash-status">Select an archive file</strong></div>
+          <dl><div><dt>SHA-256</dt><dd><code id="file-sha256">—</code></dd></div><div><dt>SHA-512</dt><dd><code id="file-sha512">—</code></dd></div><div><dt>CRC32</dt><dd><code id="file-crc32">—</code></dd></div><div><dt>Storage</dt><dd id="file-storage">—</dd></div></dl>
+        </section>
+        <div id="image-panel" class="image-panel" hidden><img id="image-preview" alt="Selected archive image preview"><div><h3>Image metadata</h3><p id="image-status" class="muted"></p><dl id="image-metadata" class="image-metadata"></dl></div></div>
+        <div id="source-code" class="source-code" role="region" aria-label="Read-only source code" tabindex="0"></div>
+        <button id="load-more" type="button" class="secondary" hidden>Load next chunk</button>
+      </section>
+    </div>
+  </main>
+  <script src="vendor/js-beautify/beautify.min.js"></script>
+  <script src="vendor/js-beautify/beautify-css.min.js"></script>
+  <script src="vendor/js-beautify/beautify-html.min.js"></script>
+  <script src="source-format.js"></script>
+  <script src="native.js"></script>
+  <script src="source.js?v=forensic-1"></script>
+</body>
+</html>

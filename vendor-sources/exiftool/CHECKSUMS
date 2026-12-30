@@ -1,0 +1,56 @@
+0&&<<''; # this PGP-signed message is also valid perl
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+# CHECKSUMS file written on Mon Dec 14 06:12:52 2026 GMT by CPAN::Checksums (v2.14)
+$cksum = {
+  'Image-ExifTool-13.66.meta' => {
+    'cpan_path' => 'E/EX/EXIFTOOL',
+    'md5' => '7de3d415f3049767886a70a36fb60238',
+    'mtime' => '2026-12-06',
+    'sha256' => '5ed1943dd5d1d0176c4acc87fc740fa7e18b7dd48912604d7e0703ee5b536c37',
+    'size' => 1405
+  },
+  'Image-ExifTool-13.66.tar.gz' => {
+    'cpan_path' => 'E/EX/EXIFTOOL',
+    'md5' => 'ad8eaf17560baee4834deaa1ea02ec6a',
+    'md5-ungz' => '375bfd5b89159c8931a43fd968a7113b',
+    'mtime' => '2026-12-06',
+    'sha256' => 'be9c8de50a16c122b19737d3793db9c4b8846aaaa6443f75ad358e3b405e3acc',
+    'sha256-ungz' => '8caf94eaf29a04f95605dfad6b28002069d8a07363ca4c0ececbf4b305fa97e3',
+    'size' => 8039817
+  },
+  'Image-ExifTool-13.68.meta' => {
+    'cpan_path' => 'E/EX/EXIFTOOL',
+    'md5' => '384412261762ebcb6f8db5325de872c4',
+    'mtime' => '2026-12-10',
+    'sha256' => 'f8e6fdd6c349646220abf96b9dd98b9ebdc99efe647e531258275b833153b549',
+    'size' => 1405
+  },
+  'Image-ExifTool-13.68.tar.gz' => {
+    'cpan_path' => 'E/EX/EXIFTOOL',
+    'md5' => '5d0a0e57973ce3112a43aff8311bd5c2',
+    'md5-ungz' => '9bed32fd4f208d83cf8622b96919c9c8',
+    'mtime' => '2026-12-10',
+    'sha256' => '5924f8d1c12f1ac2327eaa0fc59516506d3ae14fdaf5e691b025a0946c2453ef',
+    'sha256-ungz' => 'af986f63dffe537a4c093b33441f98232da03cab31a870845933b3a3e6af16d9',
+    'size' => 8044122
+  }
+};
+__END__
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEERYTXieaC+fU7OS8YN9B5QSzJAy4FAmsfiOQACgkQN9B5QSzJ
+Ay5xzg//cVyZLiNKXBeblcVrEBwu1/B6+T7KZ5p46Jhfs0fpYyQDDEVz4bkxcuZo
+YEhmFQcPQkaSdZ+ksEdSE6rhtwyITpeQGEtUlI+ucCEQ3uhqb2KcYs1GHoLX0t4/
+4sTm8MO6V+tF7f7XGwQlMxQMCOlTZYjEpp4gLWtt3eFOjh4Z3scjS+i+YQ8Ycea7
+S1cDlQAtWe92xFbPe5YlLBA3AjGFjnLhE67m7obSgPh+fQ5XcNlkhY8GUhFr/XZ/
+c+WGnhmM1nwX3taCMgNEN3cTemG+FshLC4mFVh0gBsTlJB1uUgNwBDQ/wPSl8NZ6
+pxOWsO9InCMDxPmTs7tsTO+StBUqzxiK9F/djSiGyJ5iqUPkXirJktBFU0zcoguB
+PC23Cs4pKBQqGkZAF24qtQNAKgVrrjlxegdZMbVVnqc9gBBYXHhfKRPopfO67zjt
+iFbzIqdIEfSmdraIgDh+ZeRJGL3LMbs19KIY+zZiz4putgX57/jrwCqkvhzlT8Go
+tdgXl1++E5laGZiFpTq3dOhsHF8vngjd9jHlp4Yg/Bbm9lYBvmc5CNfSoKNM1h/5
+N2qJOAahr/q6FM7HY9MPkKtXyy9qd6AgZff33g8dvjCKpuCEYl2GbKUva9wQLuOW
+Ab4/+ACdkr0uLGTp3ur7ze6lELDzFyxyrAKbearH014QCr4ig7E=
+=8Gw1
+-----END PGP SIGNATURE-----

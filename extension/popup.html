@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" href="icons/crx-analyzer-32.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRX Local Analyzer</title>
+  <link rel="stylesheet" href="style.css?v=ubuntu-type-1">
+</head>
+<body class="popup-page" data-popup-mode="standard">
+  <main>
+    <div class="popup-brand"><img src="icons/crx-analyzer-48.png" width="40" height="40" alt=""><p class="eyebrow">CRX Local Analyzer</p></div>
+    <h1>Check an extension</h1>
+    <p class="note">Results stay on this device.</p>
+    <section id="extension-upgrade" class="upgrade-notice" hidden><h2>Finish update</h2><p data-upgrade-copy class="note"></p><button data-upgrade-action type="button">Finish update</button></section>
+    <div class="view-mode-switch popup-mode-switch" role="group" aria-label="Popup detail level"><button type="button" data-popup-view="standard" aria-pressed="true">Standard</button><button type="button" data-popup-view="advanced" aria-pressed="false">Advanced</button></div>
+    <p id="simple-status" class="popup-readiness" role="status">Connecting to the local analyzer…</p>
+    <p id="status" class="advanced-only" role="status">Connecting to local host…</p>
+    <p id="dynamic-status" class="note advanced-only" role="status">Checking Chrome sandbox…</p>
+    <p id="last-analysis" class="note" role="status"></p>
+    <nav class="popup-links" aria-label="App pages"><a href="reports.html" target="_blank" rel="noopener">Saved reports</a><a href="options.html#system-health" target="_blank" rel="noopener">System health</a><a href="options.html" class="advanced-only" target="_blank" rel="noopener">Options</a></nav>
+    <label class="archive-choice"><input id="keep-archive" type="checkbox" disabled><span>Keep CRX archive<small id="archive-choice-help">Save the original archive for offline code viewing. Off by default; uses local disk space.</small></span></label>
+    <section>
+      <h2>Find by name or ID</h2>
+      <form id="lookup-form">
+        <label for="lookup-source">Search in</label>
+        <select id="lookup-source" aria-label="Search source"><option value="store" selected>Chrome Web Store</option><option value="local">Local search</option></select>
+        <input id="query" aria-label="Extension name, ID, or Store link" placeholder="Name, extension ID, or Store link" required maxlength="512">
+        <button type="submit">Find extension</button>
+      </form>
+      <p id="lookup-scope" class="note">Searches the live Chrome Web Store. Your search term is sent to Google.</p>
+      <div id="local-lookup-tools" hidden>
+      <p id="catalog-status" class="note">Checking local catalog…</p>
+      <button id="catalog-batch" class="advanced-only" type="button" disabled>Analyze catalog snapshot</button>
+      </div>
+    </section>
+    <section>
+      <h2>Installed extensions</h2>
+      <button id="installed" type="button">Show installed</button>
+      <button id="batch" class="advanced-only" type="button">Analyze all installed</button>
+    </section>
+    <section id="analysis-progress" class="analysis-progress" aria-live="polite" hidden></section>
+    <ul id="items"></ul>
+  </main>
+  <script src="native.js"></script>
+  <script src="scan-progress.js"></script>
+  <script src="upgrade.js"></script>
+  <script src="upgrade-ui.js"></script>
+  <script src="lookup.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "publisher": "midnightcomms",
+  "fingerprint": "5A193FFF58345432D92CD9DB86D1B58B31AC5E73",
+  "key_id": "86D1B58B31AC5E73",
+  "self_signed": true,
+  "algorithm": "Ed25519",
+  "key_created_at": 1798205159,
+  "release_epoch": 1798205160
+}

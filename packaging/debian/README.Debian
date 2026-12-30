@@ -1,0 +1,120 @@
+CRX Local Analyzer — midnightcomms Linux amd64 package
+===================================================
+Targets: Ubuntu 24.04 LTS and Debian 13, native Google Chrome Stable 158+.
+Windows, macOS, other Chrome channels, Snap and Flatpak are separate work.
+
+Automatic Chrome setup
+----------------------
+Install the local .deb with your package manager. Exit Chrome completely and
+open it again. The package installs or restores its extension from local files,
+even when Chrome previously recorded it as removed. Developer mode, dragging,
+a Store listing and a download server are not required.
+
+Chrome's supported installation policy manages ONLY this extension ID:
+    iolpdellfmojghkcgmdfanleeoaohefa
+The policy is:
+    /etc/opt/chrome/policies/managed/midnightcomms-crx-local-analyzer.json
+Its update source is:
+    file:///usr/lib/crx-local-analyzer/chrome-package/updates.xml
+The referenced CRX is in the same root-owned package directory. Updates keep
+the same signing key and ID. No installation request contacts the Internet.
+No server, listening socket, cloud enrollment or permanent daemon is added.
+
+Chrome labels this extension as installed by enterprise policy and may display
+Managed by your organization. The Linux package controls installation and
+removal; Chrome's Remove/Disable controls are unavailable for this one copy.
+Other extensions and browser settings are not configured by this policy.
+The installer refuses conflicting existing extension-management policies
+rather than overwriting another administrator's configuration.
+
+The desktop menu's CRX Local Analyzer opens the midnightcomms GTK setup window:
+    crx-local-analyzer
+Run it as your desktop user, without sudo. It verifies the signed package,
+shows Chrome setup and health checks, and offers Uninstall. In Chrome, open
+CRX Local Analyzer > Options > System health to verify the actual native
+connection. Registration alone is not proof of an enabled browser extension.
+
+Reports and upgrades
+---------------------
+Existing reports, catalogs and batch history stay in:
+    ~/.local/share/crx-local-analyzer/reports.sqlite3
+Package install, upgrade, remove and purge do not open or delete that database.
+The root pre-install check reads only system Chrome policies, never profiles
+or reports. Chrome preference files and removal records are not edited.
+
+The packaged native host is org.crx_local_analyzer.packaged. Its root manifest
+allows only this extension's exact origin. On a native connection, the matching
+verified runtime is staged privately as the desktop user. Concurrent first
+connections wait for the same complete release. A package upgrade cannot replace
+an active worker's scripts or binary. Previous private releases remain usable
+for explicit rollback or cleanup after the system package is removed.
+
+The separate prototype has ID lfjkjihnfdfmkjpedohcfncaplbkckch and native host
+org.crx_local_analyzer.host. Finish update in the packaged extension checks
+native report access before disabling that exact prototype. Its Chrome data
+and any older Chrome-stored reports are kept. An active analysis blocks handover.
+
+Removal
+--------
+Open CRX Local Analyzer from the desktop menu, choose Uninstall, and authorize
+the normal system prompt. Cancellation keeps the package. The fixed helper runs
+only dpkg --remove crx-local-analyzer; it accepts no extra arguments and never
+opens reports as root. pkexec and a working desktop Polkit agent are required.
+Your package manager or sudo dpkg --remove crx-local-analyzer also works.
+
+Removal deletes this package's Chrome policy, registrations and system files.
+Exit and reopen Chrome afterward. Saved reports, private runtime backups and
+the separate prototype remain; a disabled prototype is not reenabled.
+For explicit cleanup of this account's development runtime and registration:
+    crx-setup uninstall --keep-reports
+There is no automatic report-erasure command.
+
+Offline dependencies and diagnostics
+-------------------------------------
+Dependencies must already be installed or supplied offline. apt may acquire
+missing dependencies during an online package install; this package supplies
+no dependency downloader or repository configuration. No Rust, Cargo, npm or
+Codex installation is needed at runtime. Distro Python, Node, Bubblewrap,
+systemd, a user session bus, GTK/libadwaita and fontconfig are declared.
+Google Chrome is a separate vendor dependency. ExifTool 13.68 and its complete
+module tree are included privately in this package. Perl 5.38+ is a required
+distro dependency; install it through the normal distro packages before offline installation.
+Earlier dependency kits are development artifacts outside this release review.
+The policy requires this package's extension version so Chrome checks the local
+update feed when an older copy is present. It applies only to this extension.
+
+    crx-setup verify-package
+    crx-setup package-status
+    crx-setup chrome-status
+    crx-setup doctor --packaged --deep --json
+
+Quick and deep checks actually extract PNG/JPEG metadata with the same isolated
+ExifTool used by the archive viewer. They verify dimensions, embedded tags and
+compressed PNG text, and reject a truncated health fixture. The feature is ready
+only when those checks pass. Old cached health results refresh after upgrades.
+
+Deep checks use trusted local fixtures, preserve Chrome's sandbox, block egress
+and remove their temporary workspace. The isolated analysis browser does not
+receive host Chrome installation policy. No extension archive is downloaded by
+setup, package tests or health checks. Explicit Store lookup/CRX acquisition
+remain separate user actions; extension analysis and reports remain local.
+
+Publisher identity
+-------------------
+Publisher: midnightcomms; self-signed Ed25519 OpenPGP key.
+Fingerprint: 5A19 3FFF 5834 5432 D92C D9DB 86D1 B58B 31AC 5E73
+The .deb carries an embedded origin signature and separate .deb.asc signature.
+The installed package-baseline.json has its own detached signature. Verification
+uses gpgv with a build-pinned public key, checks every binary, extension and setup
+file, and verifies the system policy against the signed platform inventory.
+Both private signing keys remain outside the package.
+
+Public key and optional local debsig-verify policy are under publisher/ and
+verification/ in this documentation directory. No key is added to system trust
+automatically. A self-signed name is not independently certified; compare the
+full fingerprint with a separately trusted copy. apt/dpkg do not necessarily
+enforce individual .deb signatures, so verify the published package first.
+Project-owned code is Apache-2.0; LICENSE and NOTICE accompany this package.
+Complete offline project, dependency and ExifTool sources are in source/.
+See THIRD_PARTY.md for upstream notices and component scope. Public Store
+distribution remains a separate route; this installer uses local Chrome policy.

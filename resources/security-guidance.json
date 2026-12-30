@@ -1,0 +1,434 @@
+{
+  "model_version": "extension-guidance-catalog-v2",
+  "reviewed_on": "2026-12-23",
+  "sources": {
+    "owasp": {
+      "publisher": "OWASP",
+      "title": "Browser Extension Vulnerabilities Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Browser_Extension_Vulnerabilities_Cheat_Sheet.html"
+    },
+    "chrome-security": {
+      "publisher": "Google",
+      "title": "Chrome extension security guidance",
+      "url": "https://developer.chrome.com/docs/extensions/develop/security-privacy/stay-secure"
+    },
+    "chrome-csp": {
+      "publisher": "Google",
+      "title": "Chrome extension CSP reference",
+      "url": "https://developer.chrome.com/docs/extensions/reference/manifest/content-security-policy"
+    },
+    "chrome-privacy": {
+      "publisher": "Google",
+      "title": "Chrome extension privacy guidance",
+      "url": "https://developer.chrome.com/docs/extensions/develop/security-privacy/user-privacy"
+    },
+    "mozilla": {
+      "publisher": "Mozilla",
+      "title": "Build a secure extension",
+      "url": "https://extensionworkshop.com/documentation/develop/build-a-secure-extension/"
+    },
+    "cwe-79": {
+      "publisher": "CWE",
+      "title": "CWE-79: Markup injection",
+      "url": "https://cwe.mitre.org/data/definitions/79.html"
+    },
+    "cwe-94": {
+      "publisher": "CWE",
+      "title": "CWE-94: Code generation",
+      "url": "https://cwe.mitre.org/data/definitions/94.html"
+    },
+    "cwe-319": {
+      "publisher": "CWE",
+      "title": "CWE-319: Sensitive data over plaintext",
+      "url": "https://cwe.mitre.org/data/definitions/319.html"
+    },
+    "cwe-862": {
+      "publisher": "CWE",
+      "title": "CWE-862: Missing authorization",
+      "url": "https://cwe.mitre.org/data/definitions/862.html"
+    }
+  },
+  "controls": [
+    {
+      "id": "owasp-01",
+      "provider": "OWASP",
+      "title": "Permission scope",
+      "source": "owasp",
+      "section": "1",
+      "implementation": "partial",
+      "rules": [
+        "broad_required_hosts",
+        "broad_content_scripts",
+        "traffic_control",
+        "debugger_attach"
+      ],
+      "scope": "Checks broad required hosts and sensitive API call sites. Feature necessity is not determined.",
+      "cwe": []
+    },
+    {
+      "id": "owasp-02",
+      "provider": "OWASP",
+      "title": "Sensitive data leaving the extension",
+      "source": "owasp",
+      "section": "2",
+      "implementation": "partial",
+      "rules": [
+        "sensitive_network"
+      ],
+      "scope": "Traces supported private-source dependencies into request URLs, bodies and headers. Offline canaries test native serialization; real data, consent and original execution remain open.",
+      "cwe": [
+        319
+      ],
+      "data_flow_rule": "sensitive_network"
+    },
+    {
+      "id": "owasp-03",
+      "provider": "OWASP",
+      "title": "Markup input boundaries",
+      "source": "owasp",
+      "section": "3",
+      "implementation": "partial",
+      "rules": [
+        "html_sink",
+        "decoder_attribute_boundary"
+      ],
+      "scope": "Tests supported HTML operations and decoder boundaries; original callers can remain unknown.",
+      "cwe": [
+        79
+      ]
+    },
+    {
+      "id": "owasp-04",
+      "provider": "OWASP",
+      "title": "Encrypted transport",
+      "source": "owasp",
+      "section": "4",
+      "implementation": "partial",
+      "rules": [
+        "plaintext_request",
+        "observed_plaintext_request"
+      ],
+      "scope": "Checks literal request URLs and attributed offline Chrome attempts. No server is contacted.",
+      "cwe": [
+        319
+      ]
+    },
+    {
+      "id": "owasp-05",
+      "provider": "OWASP",
+      "title": "Runtime code construction",
+      "source": "owasp",
+      "section": "5",
+      "implementation": "partial",
+      "rules": [
+        "dynamic_code"
+      ],
+      "scope": "Resolves literal inputs and tests native code-generation policy. Remote-code data flow is not fully traced.",
+      "cwe": [
+        94
+      ]
+    },
+    {
+      "id": "owasp-06",
+      "provider": "OWASP",
+      "title": "Update channel",
+      "source": "owasp",
+      "section": "6",
+      "implementation": "partial",
+      "rules": [
+        "insecure_update_url"
+      ],
+      "scope": "Checks the declared update URL. Future releases, publisher ownership and update payloads are not assessed.",
+      "cwe": []
+    },
+    {
+      "id": "owasp-07",
+      "provider": "OWASP",
+      "title": "Bundled dependencies",
+      "source": "owasp",
+      "section": "7",
+      "implementation": "inventory",
+      "rules": [],
+      "scope": "Records recognizable libraries and versions. No offline advisory database is bundled; presence adds no points.",
+      "cwe": []
+    },
+    {
+      "id": "owasp-08",
+      "provider": "OWASP",
+      "title": "Script policy",
+      "source": "owasp",
+      "section": "8",
+      "implementation": "partial",
+      "rules": [
+        "relaxed_extension_csp"
+      ],
+      "scope": "Checks extension-page script directives and native policy controls. Omitted MV3 CSP uses Chrome defaults.",
+      "cwe": []
+    },
+    {
+      "id": "owasp-09",
+      "provider": "OWASP",
+      "title": "Sensitive local storage",
+      "source": "owasp",
+      "section": "9",
+      "implementation": "partial",
+      "rules": [
+        "sensitive_storage"
+      ],
+      "scope": "Traces supported private sources into local, sync, session and Web Storage. Fresh-key canaries test write/read/removal; bounded disk probes look for the canary in the disposable profile. Original writes and encryption remain separate questions.",
+      "cwe": [],
+      "data_flow_rule": "sensitive_storage"
+    },
+    {
+      "id": "owasp-10",
+      "provider": "OWASP",
+      "title": "Privacy and user choice",
+      "source": "owasp",
+      "section": "10",
+      "implementation": "not_observable",
+      "rules": [],
+      "scope": "Purpose, informed consent and privacy-policy accuracy cannot be established from an offline archive alone.",
+      "cwe": []
+    },
+    {
+      "id": "owasp-11",
+      "provider": "OWASP",
+      "title": "Page DOM data exposure",
+      "source": "owasp",
+      "section": "11",
+      "implementation": "partial",
+      "rules": [
+        "sensitive_dom"
+      ],
+      "scope": "Traces supported private sources into page DOM writes and messages. Native cross-world canaries test page readability; original callers and real contents remain open.",
+      "cwe": [],
+      "data_flow_rule": "sensitive_dom"
+    },
+    {
+      "id": "owasp-12",
+      "provider": "OWASP",
+      "title": "Page object interception",
+      "source": "owasp",
+      "section": "12",
+      "implementation": "partial",
+      "rules": [
+        "sensitive_page_objects"
+      ],
+      "scope": "Traces supported sensitive inputs in declared or source-bound MAIN-world code. Blank-page canaries test prototype and callable interception with an isolated-world control.",
+      "cwe": [],
+      "data_flow_rule": "sensitive_page_objects"
+    },
+    {
+      "id": "owasp-13",
+      "provider": "OWASP",
+      "title": "Message authorization",
+      "source": "owasp",
+      "section": "13",
+      "implementation": "partial",
+      "rules": [
+        "external_message",
+        "page_message_bridge",
+        "broad_external_connectable"
+      ],
+      "scope": "Checks detected external listeners and page bridges. Internal handlers and unsupported routes are not exhaustively validated.",
+      "cwe": [
+        862
+      ]
+    },
+    {
+      "id": "chrome-permissions",
+      "provider": "Chrome",
+      "title": "Required access",
+      "source": "chrome-privacy",
+      "section": "Reduce required permissions; optional access",
+      "implementation": "partial",
+      "rules": [
+        "broad_required_hosts",
+        "broad_content_scripts",
+        "traffic_control",
+        "debugger_attach"
+      ],
+      "scope": "Checks required broad access. Optional grants do not receive required-access points; necessity remains unknown.",
+      "cwe": []
+    },
+    {
+      "id": "chrome-transport",
+      "provider": "Chrome",
+      "title": "Network encryption",
+      "source": "chrome-security",
+      "section": "Never use HTTP",
+      "implementation": "partial",
+      "rules": [
+        "plaintext_request",
+        "observed_plaintext_request",
+        "insecure_update_url"
+      ],
+      "scope": "Separates source URL expressions, declared update URLs and actual offline request attempts.",
+      "cwe": [
+        319
+      ]
+    },
+    {
+      "id": "chrome-manifest",
+      "provider": "Chrome",
+      "title": "External exposure",
+      "source": "chrome-security",
+      "section": "Limit manifest fields",
+      "implementation": "partial",
+      "rules": [
+        "broad_web_resources",
+        "broad_external_connectable"
+      ],
+      "scope": "Checks resource exposure and broad website or extension-ID declarations; this does not establish an unsafe handler.",
+      "cwe": []
+    },
+    {
+      "id": "chrome-csp",
+      "provider": "Chrome",
+      "title": "Effective script restrictions",
+      "source": "chrome-csp",
+      "section": "Default and minimum policy",
+      "implementation": "partial",
+      "rules": [
+        "relaxed_extension_csp",
+        "dynamic_code"
+      ],
+      "scope": "Distinguishes extension pages from sandbox pages, MV3 defaults, Wasm allowance and prohibited script sources.",
+      "cwe": []
+    },
+    {
+      "id": "chrome-markup",
+      "provider": "Chrome",
+      "title": "Safe DOM updates",
+      "source": "chrome-security",
+      "section": "Avoid HTML parsing APIs",
+      "implementation": "partial",
+      "rules": [
+        "html_sink",
+        "decoder_attribute_boundary"
+      ],
+      "scope": "Tests supported dynamic HTML sites and records unresolved input ownership.",
+      "cwe": [
+        79
+      ]
+    },
+    {
+      "id": "chrome-content",
+      "provider": "Chrome",
+      "title": "Content-script trust",
+      "source": "chrome-security",
+      "section": "Use content scripts carefully",
+      "implementation": "partial",
+      "rules": [
+        "main_world",
+        "manifest_main_world",
+        "page_message_bridge",
+        "sensitive_dom",
+        "sensitive_page_objects"
+      ],
+      "scope": "Records page-world execution and detected page bridges; this is not a complete sensitive-data flow audit.",
+      "cwe": []
+    },
+    {
+      "id": "chrome-messages",
+      "provider": "Chrome",
+      "title": "Sender and input checks",
+      "source": "chrome-security",
+      "section": "Register and sanitize inputs",
+      "implementation": "partial",
+      "rules": [
+        "external_message",
+        "page_message_bridge",
+        "broad_external_connectable"
+      ],
+      "scope": "Retains sender, producer and caller-test gaps. A registered listener is not proof of missing authorization.",
+      "cwe": [
+        862
+      ]
+    },
+    {
+      "id": "chrome-accounts",
+      "provider": "Chrome",
+      "title": "Publisher account protection",
+      "source": "chrome-security",
+      "section": "Protect developer accounts",
+      "implementation": "not_observable",
+      "rules": [],
+      "scope": "Publisher MFA and member roles are outside the CRX and are not tested.",
+      "cwe": []
+    },
+    {
+      "id": "chrome-private-data",
+      "provider": "Chrome",
+      "title": "Private and incognito data",
+      "source": "chrome-privacy",
+      "section": "User information; incognito storage",
+      "implementation": "partial",
+      "rules": [
+        "sensitive_storage"
+      ],
+      "scope": "Tests supported secret-to-storage projections with fresh canary keys. Incognito-history retention, actual secrets and consent still need separate evidence.",
+      "cwe": [],
+      "data_flow_rule": "sensitive_storage"
+    },
+    {
+      "id": "mozilla-markup",
+      "provider": "Mozilla",
+      "title": "Safe content insertion",
+      "source": "mozilla",
+      "section": "Security best practices",
+      "implementation": "partial",
+      "rules": [
+        "html_sink",
+        "decoder_attribute_boundary"
+      ],
+      "scope": "Uses source-bound HTML boundary tests; synthetic inputs do not establish a real attacker-controlled caller.",
+      "cwe": [
+        79
+      ]
+    },
+    {
+      "id": "mozilla-code",
+      "provider": "Mozilla",
+      "title": "Packaged code and CSP",
+      "source": "mozilla",
+      "section": "Security best practices",
+      "implementation": "partial",
+      "rules": [
+        "dynamic_code",
+        "relaxed_extension_csp"
+      ],
+      "scope": "Checks code construction and script policy. Firefox-specific review rules are not treated as Chrome defects.",
+      "cwe": [
+        94
+      ]
+    },
+    {
+      "id": "mozilla-world",
+      "provider": "Mozilla",
+      "title": "Page object trust",
+      "source": "mozilla",
+      "section": "Security best practices",
+      "implementation": "partial",
+      "rules": [
+        "main_world",
+        "manifest_main_world",
+        "sensitive_page_objects"
+      ],
+      "scope": "Records shared page execution. No secret exposure is inferred from the execution world alone.",
+      "cwe": []
+    },
+    {
+      "id": "mozilla-dependencies",
+      "provider": "Mozilla",
+      "title": "Dependency maintenance",
+      "source": "mozilla",
+      "section": "Security best practices",
+      "implementation": "inventory",
+      "rules": [],
+      "scope": "Library identification is inventory only; no version is called vulnerable without a verified advisory and affected-code check.",
+      "cwe": []
+    }
+  ],
+  "taxonomy_note": "CWE links describe related weakness classes, not confirmed CWE diagnoses. Sensitive plaintext, code injection and missing authorization require additional proof."
+}

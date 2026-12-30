@@ -1,0 +1,10 @@
+{
+  "name": "Image-ExifTool",
+  "version": "13.68",
+  "archive": "Image-ExifTool-13.68.tar.gz",
+  "sha256": "5924f8d1c12f1ac2327eaa0fc59516506d3ae14fdaf5e691b025a0946c2453ef",
+  "source_url": "https://cpan.metacpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.68.tar.gz",
+  "license": "perl_5",
+  "checksum_source": "CPAN author-directory CHECKSUMS fetched over HTTPS",
+  "checksum_signature_verified": false
+}

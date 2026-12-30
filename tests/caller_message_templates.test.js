@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {payloads,messageValue,publicTemplates,selectMessageTemplates}=require('../tools/offline_caller_probes.js');
+const plan={caller_probes:[{file:'different.js',fields:[['text']],constraints:[{path:['kind'],value:'wrong-route'}]},
+ {file:'screens/receiver.js',fields:[['payload','html'],['request']],comparison_fields:[['kind'],['request']],constraints:[{path:['kind'],value:'render'}]}]};
+const selected=payloads(plan,'old-marker',['screens/receiver.js']);assert.equal(selected.length,2);assert(selected.every(t=>t.source_file==='screens/receiver.js'));
+assert.deepEqual(JSON.parse(JSON.stringify(messageValue(selected[0],'fresh-marker'))),{payload:{html:'fresh-marker'},request:'fresh-marker',kind:'render'});
+assert.equal(messageValue(selected[1],'fresh-marker').kind,'crx_negative_fresh-marker');
+const publicInputs=publicTemplates([{data:JSON.stringify({request:'correlation',payload:{html:'original'}})}]);
+const template=publicInputs.find(t=>t.field.join('.')==='payload.html');const value=JSON.parse(messageValue(template,'fresh-marker'));
+assert.equal(value.request,'correlation');assert.equal(value.payload.html,'fresh-marker');
+assert.equal(payloads(plan,'marker',['missing.js']).length,0);assert.throws(()=>messageValue({payload:{}},'marker'));
+const correlated=[{data:JSON.stringify({kind:'render',request:'actual-public-correlation',payload:{html:'public text'}})}];
+const chosen=selectMessageTemplates(plan,correlated,['screens/receiver.js'],2);
+assert.equal(chosen.length,2);assert.equal(chosen[0].control,'source_matched_public_message');
+const matched=JSON.parse(messageValue(chosen[0],'new-marker'));assert.equal(matched.request,'actual-public-correlation');assert.equal(matched.payload.html,'new-marker');assert.equal(matched.kind,'render');
+const denied=JSON.parse(messageValue(chosen[1],'negative-marker'));assert.equal(denied.kind,'crx_negative_public');assert.equal(denied.payload.html,'negative-marker');
+const mismatch=selectMessageTemplates(plan,[{data:{kind:'unrelated',payload:{html:'public'}}}],['screens/receiver.js'],2);
+assert.equal(mismatch[0].control,'derived_shape');assert.equal(messageValue(mismatch[0],'marker').kind,'render');
+assert.equal(selectMessageTemplates(plan,correlated,['missing.js'],2)[0].source_file,undefined);
+console.log('Caller messages: page-specific recipes, fresh markers, negative controls and public correlation fields passed.');

@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const {createHash}=require('node:crypto');
+const {verifyRecipe,fixtureAddress}=require('../tools/offline_native_api_validators');
+const call='chrome.scripting.executeScript({world:"MAIN",func:neverEvaluate})';
+const source='/* unicode é */'+call;
+const recipe={kind:'main_world_api',api:'scripting.executeScript',callee:'chrome.scripting.executeScript',world:'MAIN',source_range:[Buffer.byteLength('/* unicode é */'),Buffer.byteLength(source)],source_call_sha256:createHash('sha256').update(call).digest('hex')};
+assert.equal(verifyRecipe(source,recipe,'main_world').source_hash_verified,true);
+for(const bad of [{...recipe,source_call_sha256:'0'.repeat(64)},{...recipe,world:'ISOLATED'},{...recipe,callee:'untrusted.executeScript'},{...recipe,source_range:[0,9000]}])assert.throws(()=>verifyRecipe(source,bad,'main_world'));
+assert.throws(()=>verifyRecipe(source,recipe,'traffic_control'));
+const nonce='a'.repeat(32);
+assert.equal(fixtureAddress('http://127.0.0.1:12345/fixture',nonce,'main'),`http://127.0.0.1:12345/__crx_native_main/${nonce}`);
+for(const url of ['https://example.com/','http://localhost:12345/','http://127.0.0.1/','http://user@127.0.0.1:12345/'])assert.throws(()=>fixtureAddress(url,nonce,'auth'));
+assert.throws(()=>fixtureAddress('http://127.0.0.1:12345/',nonce,'remote'));
+console.log('Native API source and private-fixture binding checks passed');

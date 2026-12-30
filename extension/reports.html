@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" href="icons/crx-analyzer-32.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved reports · CRX Local Analyzer</title>
+  <link rel="stylesheet" href="style.css?v=ubuntu-type-1">
+</head>
+<body class="app-page">
+  <header class="page-header">
+    <div class="page-shell header-inner">
+      <div><p class="eyebrow">CRX Local Analyzer</p><h1>Saved reports</h1><p class="header-note">Find saved reports and resume scans.</p></div>
+      <nav class="page-nav" aria-label="App pages"><a href="reports.html" aria-current="page">Saved reports</a><a href="options.html">Options</a></nav>
+    </div>
+  </header>
+  <main class="page-shell app-layout">
+    <section id="analysis-progress" class="analysis-progress panel" aria-live="polite" hidden></section>
+    <section class="panel" aria-labelledby="reports-heading">
+      <div class="section-heading"><div><p class="eyebrow">Report library</p><h2 id="reports-heading">Your local reports</h2></div><a class="section-link" href="#batch-section">View saved batches ↓</a></div>
+      <div class="search-row"><label class="sr-only" for="search">Search reports</label><input id="search" placeholder="Search name, ID, domain, API, library…" maxlength="100"><label class="sr-only" for="kind">Report type</label><select id="kind"><option value="">All reports</option><option value="static_analysis">Static analysis</option><option value="dynamic_analysis">Dynamic analysis</option><option value="acquisition_check">Acquisition checks</option></select></div>
+      <p id="status" class="feedback" role="status"></p>
+      <div id="preview-help" class="scope-note" hidden>
+        Open <strong>Saved reports</strong> from the installed CRX Local Analyzer extension in Google Chrome to search the local database. This preview can show exported examples: <a href="../examples/urban-vpn-module-routes-2026-12-22/report-preview.html">Urban VPN module and callback routes</a>, <a href="../examples/urban-vpn-caller-trust-2026-12-22/report-preview.html">Urban VPN caller input checks</a>, <a href="../examples/urban-vpn-original-paths-2026-12-22/report-preview.html">Urban VPN original-function tests</a>, <a href="../examples/urban-vpn-scored-2026-12-22/report-preview.html">Urban VPN score and test results</a>, <a href="../examples/urban-vpn-universal-validators-2026-12-22/report-preview.html">earlier validator capture</a>, <a href="../examples/urban-vpn-validated-2026-12-22/report-preview.html">earlier source validation</a>, <a href="../examples/urban-vpn-automatic-2026-12-22/report-preview.html">earlier Urban VPN capture</a>, <a href="../examples/google-dictionary-dynamic-2026-12-22/report-preview.html">Google Dictionary dynamic analysis</a>, <a href="../examples/google-translate-2026-12-12/report-preview.html">Google Translate</a>, <a href="../examples/veepn-free-vpn-2026-12-12/report-preview.html">VeePN</a>, and <a href="../examples/google-dictionary-2026-12-12/report-preview.html">Google Dictionary</a>.
+      </div>
+      <ul id="reports" class="report-list"></ul>
+      <button id="more" type="button" class="secondary" hidden>Load more reports</button>
+    </section>
+    <div class="two-column" id="batch-section">
+      <section class="panel" aria-labelledby="batches-heading"><div class="section-heading"><div><p class="eyebrow">History</p><h2 id="batches-heading">Saved batches</h2></div></div><ul id="batches" class="compact-list"></ul><button id="more-batches" type="button" class="secondary" hidden>Load more batches</button></section>
+      <section class="panel" aria-labelledby="selected-heading"><div class="section-heading"><div><p class="eyebrow">Progress</p><h2 id="selected-heading">Selected batch</h2></div></div><p id="batch-status" class="feedback">No batch loaded.</p><progress id="batch-progress" max="100" value="0" hidden aria-label="Batch progress"></progress><div class="action-row"><button id="resume" type="button" hidden>Resume batch</button><button id="pause" type="button" class="secondary" hidden>Pause after current extension</button></div><h3 id="failures-heading">Per-item failures</h3><ul id="failures" class="compact-list" aria-labelledby="failures-heading"></ul><button id="more-failures" type="button" class="secondary" hidden>Load more failures</button></section>
+    </div>
+  </main>
+  <script src="native.js"></script>
+  <script src="scan-progress.js"></script>
+  <script src="reports.js?v=ubuntu-type-1"></script>
+</body>
+</html>

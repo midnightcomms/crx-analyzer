@@ -1,0 +1,13 @@
+[Unit]
+Description=Offline CRX package acceptance
+After=local-fs.target systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/crx-test/guest_acceptance.py
+StandardOutput=journal
+StandardError=journal
+TimeoutStartSec=550
+
+[Install]
+WantedBy=multi-user.target
